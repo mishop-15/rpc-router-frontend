@@ -22,14 +22,15 @@ interface RPCResponse {
 }
 
 const METHODS = [
-  { value: 'getHealth', label: 'getHealth', params: '[]', strategy: 'smart', needsAddress: false },
-  { value: 'getSlot', label: 'getSlot', params: '[]', strategy: 'smart', needsAddress: false },
-  { value: 'getLatestBlockhash', label: 'getLatestBlockhash', params: '[]', strategy: 'broadcast', needsAddress: false },
-  { value: 'getBalance', label: 'getBalance', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]', strategy: 'smart', needsAddress: true },
-  { value: 'getAccountInfo', label: 'getAccountInfo', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]', strategy: 'smart', needsAddress: true },
-  { value: 'getSignaturesForAddress', label: 'getSignaturesForAddress', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"limit": 5}]', strategy: 'smart', needsAddress: true },
-  { value: 'getTokenAccountsByOwner', label: 'getTokenAccountsByOwner', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}]', strategy: 'smart', needsAddress: true },
+  { value: 'getHealth', label: 'getHealth', params: '[]',  needsAddress: false },
+  { value: 'getSlot', label: 'getSlot', params: '[]',  needsAddress: false },
+  { value: 'getLatestBlockhash', label: 'getLatestBlockhash', params: '[]',  needsAddress: false },
+  { value: 'getBalance', label: 'getBalance', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]',  needsAddress: true },
+  { value: 'getAccountInfo', label: 'getAccountInfo', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]',  needsAddress: true },
+  { value: 'getSignaturesForAddress', label: 'getSignaturesForAddress', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"limit": 5}]',  needsAddress: true },
+  { value: 'getTokenAccountsByOwner', label: 'getTokenAccountsByOwner', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}, {"encoding": "jsonParsed"}]', needsAddress: true },
 ];
+const BROADCAST_METHODS = ['getLatestBlockhash', 'sendTransaction'];
 
 const GithubIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -248,12 +249,12 @@ export default function Home() {
               </select>
 
               <span className={`text-[10px] px-2 py-1 rounded border ${
-                selectedMethod.strategy === 'broadcast'
-                  ? 'text-[#00d2c8] border-[#00d2c8]/30 bg-[#00d2c8]/5'
-                  : 'text-[#777] border-[#2a2a2a]'
-              }`}>
-                {selectedMethod.strategy === 'broadcast' ? '⊕ broadcast' : '→ smart routing'}
-              </span>
+  BROADCAST_METHODS.includes(selectedMethod.value)
+    ? 'text-[#00d2c8] border-[#00d2c8]/30 bg-[#00d2c8]/5'
+    : 'text-[#777] border-[#2a2a2a]'
+}`}>
+  {BROADCAST_METHODS.includes(selectedMethod.value) ? '⊕ broadcast' : '→ smart routing'}
+</span>
 
               <button
                 onClick={sendRequest}
