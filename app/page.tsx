@@ -22,11 +22,13 @@ interface RPCResponse {
 }
 
 const METHODS = [
-  { value: 'getHealth', label: 'getHealth', params: '[]', strategy: 'smart' },
-  { value: 'getSlot', label: 'getSlot', params: '[]', strategy: 'smart' },
-  { value: 'getBalance', label: 'getBalance', params: '["9t7fkQkZPBW1jiceLXG1x7gjvhwcoq8Vx5VEVitobGVM"]', strategy: 'smart' },
-  { value: 'getAccountInfo', label: 'getAccountInfo', params: '["9t7fkQkZPBW1jiceLXG1x7gjvhwcoq8Vx5VEVitobGVM"]', strategy: 'smart' },
-  { value: 'getLatestBlockhash', label: 'getLatestBlockhash', params: '[]', strategy: 'broadcast' },
+  { value: 'getHealth', label: 'getHealth', params: '[]', strategy: 'smart', needsAddress: false },
+  { value: 'getSlot', label: 'getSlot', params: '[]', strategy: 'smart', needsAddress: false },
+  { value: 'getLatestBlockhash', label: 'getLatestBlockhash', params: '[]', strategy: 'broadcast', needsAddress: false },
+  { value: 'getBalance', label: 'getBalance', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]', strategy: 'smart', needsAddress: true },
+  { value: 'getAccountInfo', label: 'getAccountInfo', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52"]', strategy: 'smart', needsAddress: true },
+  { value: 'getSignaturesForAddress', label: 'getSignaturesForAddress', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"limit": 5}]', strategy: 'smart', needsAddress: true },
+  { value: 'getTokenAccountsByOwner', label: 'getTokenAccountsByOwner', params: '["Fbr3vtcBP8DVim4fGyAs8uLug8V8iErVQQQxqkghCQ52", {"programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"}]', strategy: 'smart', needsAddress: true },
 ];
 
 const GithubIcon = () => (
@@ -263,14 +265,19 @@ export default function Home() {
             </div>
 
             <div className="p-4 bg-[#0d0d0d]">
-              <div className="text-[10px] text-[#555] mb-2">params</div>
-              <textarea
-                value={params}
-                onChange={e => setParams(e.target.value)}
-                rows={2}
-                className="w-full bg-[#0a0a0a] border border-[#222] text-[#c8c8c8] text-xs px-3 py-2 rounded outline-none focus:border-[#00d2c8] font-mono resize-none"
-              />
-            </div>
+            <div className="text-[10px] text-[#555] mb-2">params</div>
+            <textarea
+              value={params}
+              onChange={e => setParams(e.target.value)}
+              rows={2}
+              className="w-full bg-[#0a0a0a] border border-[#222] text-[#c8c8c8] text-xs px-3 py-2 rounded outline-none focus:border-[#00d2c8] font-mono resize-none"
+            />
+            {selectedMethod.needsAddress && (
+              <p className="text-[10px] text-[#999] mt-2 border-l-2 border-[#00d2c8]/30 pl-2">
+                replace the address with your devnet wallet public key to query your own account
+              </p>
+            )}
+          </div>
 
             {response && (
               <div className="border-t border-[#222] p-4 bg-[#090909]">
